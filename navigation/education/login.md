@@ -31,7 +31,7 @@ search_exclude: true
 <div role="tabpanel" id="edu-panel-signup" aria-labelledby="edu-tab-signup" data-login-panel="signup" hidden>
 <form class="edu-form" data-login-form="signup" novalidate>
 <label class="edu-field">Your name<input type="text" name="name" autocomplete="name" required minlength="2"></label>
-<label class="edu-field">GitHub username<input type="text" name="uid" autocomplete="username" required minlength="2"><small>Your code and lessons are tied to your GitHub account.</small></label>
+<label class="edu-field">GitHub username<input type="text" name="uid" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}" title="Letters, digits, dots, dashes or underscores. No @ or spaces."><small>Your code and lessons are tied to your GitHub account.</small></label>
 <label class="edu-field">School email<input type="email" name="email" autocomplete="email" required></label>
 <label class="edu-field">Student ID<input type="text" name="sid" inputmode="numeric" autocomplete="off"><small>If your school gave you one. Teachers can leave this blank.</small></label>
 <label class="edu-field">Password<input type="password" name="password" autocomplete="new-password" required></label>

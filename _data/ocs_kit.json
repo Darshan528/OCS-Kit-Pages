@@ -45,7 +45,8 @@
         "Member"
       ],
       "backends": [
-        "Flask"
+        "Flask",
+        "Spring"
       ],
       "url": "/business/",
       "cta": "Open Business"

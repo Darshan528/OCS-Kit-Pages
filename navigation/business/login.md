@@ -8,7 +8,7 @@ search_exclude: true
 ---
 {%- comment -%}
   The Business site's sign-in and sign-up page: one glass card, two tabs (#signup opens the second). Sign-in and sign-up are
-  the OCS Login system (assets/js/login/), on Flask alone as OCS for Business; after signing in, people go back to the
+  the OCS Login system (assets/js/login/), on Flask and Spring like every kit; after signing in, people go back to the
   page that sent them (?returnTo= or the referring page), or else to /business/.
   Styles: _sass/open-coding/business-auth.scss.
 {%- endcomment -%}
@@ -31,7 +31,7 @@ search_exclude: true
 <div role="tabpanel" id="biz-panel-signup" aria-labelledby="biz-tab-signup" data-login-panel="signup" hidden>
 <form class="ocs__biz-form" data-login-form="signup" novalidate>
 <label class="ocs__biz-field">Your name<input type="text" name="name" autocomplete="name" required minlength="2"></label>
-<label class="ocs__biz-field">Username<input type="text" name="uid" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}"><span class="ocs__biz-hint">Any username: letters, digits, dots, dashes or underscores.</span></label>
+<label class="ocs__biz-field">Username<input type="text" name="uid" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}" title="Letters, digits, dots, dashes or underscores. No @ or spaces."><span class="ocs__biz-hint">Any username: letters, digits, dots, dashes or underscores.</span></label>
 <label class="ocs__biz-field">Work email<input type="email" name="email" autocomplete="email" required></label>
 <label class="ocs__biz-field">Password<input type="password" name="password" autocomplete="new-password" required></label>
 <label class="ocs__biz-field">Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
@@ -50,4 +50,4 @@ search_exclude: true
 </section>
 </div>
 {% include business-page-foot.html %}
-{% include login/starter.html flask_only=true %}
+{% include login/starter.html %}

@@ -39,7 +39,7 @@ show_reading_time: false
                 <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" required>
             </div>
             <div class="form-group">
-                <input type="text" id="signupUid" name="uid" placeholder="GitHub ID" autocomplete="username" required>
+                <input type="text" id="signupUid" name="uid" placeholder="GitHub ID" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}" title="Letters, digits, dots, dashes or underscores. No @ or spaces.">
             </div>
             <div class="form-group">
                 <input type="text" id="signupSid" name="sid" placeholder="Student ID" autocomplete="off" required>

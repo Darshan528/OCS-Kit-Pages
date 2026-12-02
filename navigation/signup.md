@@ -27,7 +27,7 @@ search_exclude: true
       <p>
         <label>
           Github Id:
-          <input type="text" name="uid" id="signupUid" autocomplete="username" required>
+          <input type="text" name="uid" id="signupUid" autocomplete="username" required minlength="2" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{1,38}" title="Letters, digits, dots, dashes or underscores. No @ or spaces.">
         </label>
       </p>
       <p>

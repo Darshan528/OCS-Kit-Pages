@@ -18,6 +18,9 @@
 //                                                          the tabs, the panels and [data-login-signed-out] are hidden
 // The tabs follow #signup; ?email= opens sign-up with the email filled in (the Education home's email boxes).
 // After signing in: ?returnTo=, else the page that linked here (login-return.js), else data-home.
+const PLAIN_UID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,38}$/;
+const UID_RULE = 'A username is 2 to 39 letters, digits, dots, dashes or underscores, starting with a letter or digit. It cannot contain @ or spaces.';
+
 export function startKitLoginPage({
     root, session, baseurl, loginReturnPath, pythonURI, javaURI,
     attachPasswordChecklist, meetsSpringPasswordRules, SPRING_PASSWORD_RULES,
@@ -112,9 +115,12 @@ export function startKitLoginPage({
             // 401, so say so (as the OCS website's /login does) and let them carry on.
             if (session.usesSpring && spring === false && !guest) {
                 busy(signinForm, false);
+                const cause = uid.includes('@')
+                    ? 'Spring reads a username with an @ as an email address, so it cannot find this account. Create a new account with a plain username (no @). '
+                    : 'Your Spring password may differ. ';
                 say(signinForm,
                     'Signed in, but the Spring server did not accept this login, so features that use Spring ' +
-                    '(calendar, messages, announcements) will not work until it does. Your Spring password may differ. ',
+                    `(calendar, messages, announcements) will not work until it does. ${cause}`,
                     'warn', link(destination, 'Continue anyway'));
                 return;
             }
@@ -138,6 +144,9 @@ export function startKitLoginPage({
             event.preventDefault();
             if (!signupForm.checkValidity()) { signupForm.reportValidity(); return; }
             const f = values(signupForm);
+            // Flask's own rule for a user ID (PLAIN_UID). It also keeps Spring working: Spring's /authenticate reads
+            // anything with an @ as an email address, so a user ID with an @ could be created but never signed in.
+            if (!PLAIN_UID.test(f.uid)) { say(signupForm, UID_RULE, 'bad'); return; }
             if (!meetsSpringPasswordRules(f.password)) { say(signupForm, SPRING_PASSWORD_RULES, 'bad'); return; }
             if ('confirm' in f && f.confirm !== f.password) { say(signupForm, 'The two passwords do not match.', 'bad'); return; }
 

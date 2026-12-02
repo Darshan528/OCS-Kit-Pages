@@ -24,6 +24,8 @@ keeps the same login as the OCS website.
   students to verify with a Poway school Google account.
 - **Flask only or Flask + Spring.** `springEnabled` in `assets/js/api/config.js` comes from `kit.spring` in
   `_config.yml` (default `true`). With Spring, sign-in and sign-up use a `SpringSession`; without, a `FlaskSession`.
-  The Business kit always uses a `FlaskSession`, as the OCS website describes OCS for Business (Flask only).
+  Business and Education follow the same setting, so both sign in to Flask and Spring unless the site turns Spring off.
+- **Usernames.** Sign-up takes Flask's plain user ID rule (2 to 39 letters, digits, dots, dashes or underscores). Spring's
+  `/authenticate` reads any ID with an `@` as an email address, so an ID with an `@` could be created but never sign in to Spring.
 - **Coming back to the right page.** Sign-in returns to `?returnTo=`, or else to the page that linked to it
   (`login-return.js`), or else to the kit's home. `/logout?returnTo=/business/` signs out and returns there.

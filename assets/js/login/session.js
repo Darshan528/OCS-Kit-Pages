@@ -1,5 +1,5 @@
-// Sign-up, sign-in, logout and the signed-in user. FlaskSession is the core every site has (OCS
-// for Business); SpringSession extends it for sites that also run Spring (OCS for Education) and
+// Sign-up, sign-in, logout and the signed-in user. FlaskSession is the core every site has (a
+// site with kit.spring: false); SpringSession extends it for sites that also run Spring (Business and Education) and
 // does each step on Spring too. Flask's step must work. Spring's is reported, never thrown, so a
 // Spring failure never undoes a Flask account or sign-in.
 import { BackendError } from './backend.js';

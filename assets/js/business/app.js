@@ -3,12 +3,13 @@
 // Shared by the inner pages of the Business site (profile, assistant, posts, ...).
 // Keeps the nav in step with the saved brand and with who is signed in, and gives the page scripts
 // two small helpers: api() for the Flask backend and el() for building elements without innerHTML.
-import { pythonURI, javaURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
+import { pythonURI, javaURI, fetchOptions, springEnabled } from '{{ site.baseurl }}/assets/js/api/config.js';
 import { createBackends } from '{{ site.baseurl }}/assets/js/login/backend.js';
 import { createSession } from '{{ site.baseurl }}/assets/js/login/session.js';
 
-// The OCS Login session (assets/js/login/): Flask alone, as OCS for Business, like /business/login/ uses.
-export const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled: false }));
+// The OCS Login session (assets/js/login/), the same one every page uses: Flask and Spring, or Flask alone when the
+// site turns Spring off (kit.spring: false in _config.yml).
+export const session = createSession(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled }));
 
 const BASE = '{{ site.baseurl }}';
 export const $ = (selector, root = document) => root.querySelector(selector);
